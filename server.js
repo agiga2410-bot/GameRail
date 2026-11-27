@@ -51,7 +51,7 @@ const upload = multer({
   destination:(req,file,cb)=>cb(null,UPLOADS),
   filename:(req,file,cb)=>cb(null,crypto.randomUUID()+path.extname(file.originalname).toLowerCase())
  }),
- limits:{fileSize:8*1024*1024},
+ limits:{fileSize:40*1024*1024},
  fileFilter:(req,file,cb)=>cb(null,/^image\/(jpeg|png|webp|gif)$/.test(file.mimetype))
 });
 const publicUser = u => ({id:u.id,username:u.username,bio:u.bio||"",created_at:u.created_at});
