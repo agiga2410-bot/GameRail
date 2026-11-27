@@ -9,6 +9,7 @@ const crypto = require("crypto");
 const Database = require("better-sqlite3");
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 3000;
 const DATA = process.env.DATA_DIR || path.join(__dirname, "data");
 const UPLOADS = path.join(DATA, "uploads");
