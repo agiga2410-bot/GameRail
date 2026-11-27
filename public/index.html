@@ -10,7 +10,9 @@
 <dialog id="upload"><form class="modal" id="uploadForm"><h2>Новая публикация</h2><div class="field"><label>Фото до 40 МБ</label><input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif" required></div><div class="field"><label>Название</label><input name="title" maxlength="80" required></div><div class="field"><label>Игра</label><input name="game" maxlength="60" required></div><div class="field"><label>Описание</label><textarea name="description" maxlength="400"></textarea></div><div class="msg" id="uploadMsg"></div><div class="row"><button type="button" class="alt" onclick="upload.close()">Отмена</button><button>Опубликовать</button></div></form></dialog>
 <dialog id="view"><div class="modal" id="viewBody"></div></dialog>
 <dialog id="profile"><div class="modal" id="profileBody"></div></dialog>
-<dialog id="admin"><div class="modal"><h2>🛡️ Панель модерации</h2><p class="muted">Заявки на публикацию и жалобы.</p><h3>Заявки на публикацию</h3><div id="submissions"></div><h3>Жалобы</h3><div id="reports"></div><div class="row"><button class="alt" onclick="admin.close()">Закрыть</button></div></div></dialog>
+<dialog id="admin"><div class="modal"><h2>🛡️ Панель модерации</h2><button type="button" onclick="document.getElementById('admin').close()">
+  ✕ Закрыть
+</button><p class="muted">Заявки на публикацию и жалобы.</p><h3>Заявки на публикацию</h3><div id="submissions"></div><h3>Жалобы</h3><div id="reports"></div><div class="row"><button class="alt" onclick="admin.close()">Закрыть</button></div></div></dialog>
 <script>
 const $=id=>document.getElementById(id);let me=null,posts=[],tab="all",authMode="login";
 async function api(url,opts={}){let r=await fetch(url,opts);let d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"Ошибка запроса");return d}
